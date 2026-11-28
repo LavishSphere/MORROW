@@ -2867,6 +2867,16 @@ code {
   font-size: 0.72rem;
 }
 
+.proposal-print__provenance {
+  margin: 0 0 0.35rem;
+  font-weight: 700;
+}
+
+.proposal-print__warnings {
+  margin: 0 0 0.45rem;
+  padding-left: 1.1rem;
+}
+
 .proposal-issues__list li {
   display: flex;
   align-items: flex-start;
