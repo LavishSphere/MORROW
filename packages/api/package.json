@@ -14,15 +14,15 @@
     "test": "node --experimental-strip-types --test test/*.test.ts"
   },
   "dependencies": {
-    "@google/genai": "^1.30.0",
-    "@mastra/core": "^1.85.0",
+    "@google/genai": "^3.6.1",
+    "@mastra/core": "^1.87.0",
     "@morrow/routing": "*",
     "pg": "^8.23.1",
     "zod": "^4.1.12"
   },
   "devDependencies": {
-    "@types/node": "^24.19.2",
+    "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
-    "typescript": "~5.9.3"
+    "typescript": "~7.0.2"
   }
 }
