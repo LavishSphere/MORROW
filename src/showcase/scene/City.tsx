@@ -19,6 +19,7 @@ import { INTERVENTION_EDGE_IDS, SHOWCASE_BBOX } from "../layout";
 import { GLASS_TINTS, worldCurtainWall } from "./glass";
 import { parseBasemap, type ParsedBasemap, type WayRibbon } from "./parseBasemap";
 import { AddressPin } from "./AddressPin";
+import { DatasetBarrierPin } from "./DatasetBarrierPin";
 import { IssueLayer } from "./IssueLayer";
 import { StreetSigns, type SignSpot } from "./StreetSigns";
 import { Traffic } from "./Traffic";
@@ -2991,6 +2992,8 @@ export function City({ geoJson, reducedMotion = false }: { geoJson?: unknown; re
       <ProposedStreetImprovements furniture={furniture} spots={built.proposed} />
 
       <IssueLayer reducedMotion={reducedMotion} />
+      {/* The seeded Wellesley barrier. A loaded city has its own map, so the pin stays on the judge scene. */}
+      {!geoJson ? <DatasetBarrierPin project={cityModel.project} /> : null}
       <AddressPin />
       <StreetSigns signs={built.signs} />
       <RailLayer
