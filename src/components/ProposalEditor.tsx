@@ -210,7 +210,20 @@ export function ProposalEditor({
         </section>
 
         <footer className="proposal-print__footer">
-          Prepared with MORROW from OpenStreetMap data (© OpenStreetMap contributors). Reference {reference}.
+          <p className="proposal-print__provenance">
+            {aiGenerated
+              ? `AI draft${draftModel ? ` · ${modelLabel(draftModel)}` : ''}, from the measured facts.`
+              : 'Template draft. Gemini did not write this proposal.'}
+            {!apiAvailable ? ' The proposal server was not used.' : ''}
+          </p>
+          {warnings.length > 0 && (
+            <ul className="proposal-print__warnings">
+              {warnings.map((w) => (
+                <li key={w}>{w}</li>
+              ))}
+            </ul>
+          )}
+          <p>Prepared with MORROW from OpenStreetMap data (© OpenStreetMap contributors). Reference {reference}.</p>
         </footer>
       </article>
 
@@ -223,14 +236,6 @@ export function ProposalEditor({
           name under “Edit the draft” to sign it.
         </p>
       </div>
-
-      {warnings.length > 0 && (
-        <ul className="proposal-editor__warnings">
-          {warnings.map((w) => (
-            <li key={w}>{w}</li>
-          ))}
-        </ul>
-      )}
 
       <details className="proposal-editor__edit">
         <summary>Edit the draft</summary>
