@@ -1,5 +1,4 @@
 import { ShowcaseCanvas } from '../showcase/ShowcaseCanvas'
-import { PLACEHOLDER_BARRIERS } from '../showcase/placeholder'
 import { useEffect, useMemo } from 'react'
 import { setPlaceLabel } from '../showcase/cityStore'
 import { neighborhoodGeoJson, type LoadedNeighborhood } from '../data/overpass'
@@ -43,11 +42,7 @@ export function CanvasSlot({ mode, reducedMotion, neighborhood, onNeighborhood }
       className={`canvas-slot${reducedMotion ? ' is-reduced' : ''}`}
       aria-label="Holographic city"
     >
-      <ShowcaseCanvas
-        reducedMotion={reducedMotion}
-        barriers={geoJson ? [] : PLACEHOLDER_BARRIERS}
-        geoJson={geoJson}
-      />
+      <ShowcaseCanvas reducedMotion={reducedMotion} barriers={[]} geoJson={geoJson} />
       <PotholePopup />
       <IssueLegend />
       <Minimap placeLabel={neighborhood?.place.label ?? 'Wellesley, MA'} />
